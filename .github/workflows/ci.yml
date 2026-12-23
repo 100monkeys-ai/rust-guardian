@@ -121,3 +121,13 @@ jobs:
     
     - name: Check minimal versions
       run: cargo minimal-versions check
+
+  pinned-actions:
+    name: Actions are pinned to commits
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+    - name: every uses names a 40-hex commit
+      run: |
+        bad=$(grep -RnE '^[[:space:]]*(- )?uses:' .github/workflows | grep -vE '@[0-9a-f]{40}([[:space:]]|$)' || true)
+        if [ -n "$bad" ]; then echo "$bad"; echo "Pin these actions to a commit SHA (# tag after it)."; exit 1; fi
