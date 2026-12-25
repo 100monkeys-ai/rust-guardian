@@ -205,17 +205,13 @@ impl PathFilter {
                 let name = e.file_name().to_string_lossy();
 
                 // SKIP common massive directories to prevent IO floods
-                if name == ".git"
-                    || name == "target"
-                    || name == "node_modules"
-                    || name == ".venv"
-                    || name == "venv"
-                    || name == ".idea"
-                    || name == ".vscode"
-                {
-                    return false;
-                }
-                true
+                name != ".git"
+                    && name != "target"
+                    && name != "node_modules"
+                    && name != ".venv"
+                    && name != "venv"
+                    && name != ".idea"
+                    && name != ".vscode"
             });
 
         for entry in walker.filter_map(|e| e.ok()) {
